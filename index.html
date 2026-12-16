@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arts_cat Boutique - Catálogo Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QRCode.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        boutique: {
+                            bg: '#FBF5EE',
+                            surface: '#FFFDFB',
+                            blush: '#FFF7FA',
+                            pinkPastel: '#FCECF6',
+                            pinkSoft: '#FADCE3',
+                            pinkLine: '#F49DB4',
+                            peach: '#FCE3CC',
+                            goldPill: '#FBD47A',
+                            goldHover: '#F5C451',
+                            creamBox: '#FEF3D6',
+                            ink: '#462623',
+                            muted: '#7B5A56',
+                            badgeText: '#7D4A14',
+                            tagBg: '#FCE6EB',
+                            tagText: '#6E3243'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FBF5EE;
+            color: #462623;
+            overflow-x: hidden;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .modal-pop {
+            animation: modalPop 0.2s ease-out forwards;
+        }
+
+        /* Capa decorativa fija de fondo con flores, corazones y destellos pastel */
+        .doodle-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative selection:bg-boutique-goldPill selection:text-boutique-ink">
+
+    <!-- =====================================================================
+         ILUSTRACIONES DECORATIVAS DE FONDO (MARGARITAS, CORAZONES Y DESTELLOS)
+    ====================================================================== -->
+    <div class="doodle-bg" aria-hidden="true">
+        <!-- Destellos dorados superior izquierda -->
+        <svg class="absolute top-20 left-3 sm:left-8 w-20 h-16 opacity-95" viewBox="0 0 90 70" fill="none">
+            <path d="M24 8L27.5 18.5L38 22L27.5 25.5L24 36L20.5 25.5L10 22L20.5 18.5L24 8Z" fill="#F9CE69"/>
+            <path d="M52 22L54.2 28.8L61 31L54.2 33.2L52 40L49.8 33.2L43 31L49.8 28.8L52 22Z" fill="#F9CE69"/>
+        </svg>
+
+        <!-- Margarita rosada media izquierda -->
+        <svg class="absolute top-72 -left-4 sm:left-2 w-24 sm:w-28 h-24 sm:h-28 opacity-90" viewBox="0 0 110 110" fill="none">
+            <g transform="translate(55, 55)">
+                <ellipse cx="0" cy="-24" rx="11" ry="16" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="23" cy="-7" rx="11" ry="16" transform="rotate(72 23 -7)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="14" cy="20" rx="11" ry="16" transform="rotate(144 14 20)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="-14" cy="20" rx="11" ry="16" transform="rotate(216 -14 20)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="-23" cy="-7" rx="11" ry="16" transform="rotate(288 -23 -7)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <circle cx="0" cy="0" r="10" fill="#FBD47A" stroke="#E5B143" stroke-width="2"/>
+            </g>
+        </svg>
+
+        <!-- Corazón pastel en zona media izquierda -->
+        <svg class="absolute top-[220px] left-10 sm:left-20 w-10 h-10 opacity-85" viewBox="0 0 60 60" fill="none">
+            <path d="M30 48C30 48 10 35 10 21C10 14.5 15 10 21 10C25.2 10 28.5 12.4 30 15.6C31.5 12.4 34.8 10 39 10C45 10 50 14.5 50 21C50 35 30 48 30 48Z"
+                  stroke="#F49DB4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="#FCECF6"/>
+        </svg>
+
+        <!-- Destello dorado debajo de la margarita izquierda -->
+        <svg class="absolute top-[440px] left-6 sm:left-14 w-12 h-12 opacity-90" viewBox="0 0 50 50" fill="none">
+            <path d="M25 6L28.5 21.5L44 25L28.5 28.5L25 44L21.5 28.5L6 25L21.5 21.5L25 6Z" fill="#F9CE69"/>
+        </svg>
+
+        <!-- Margarita grande inferior izquierda -->
+        <svg class="absolute -bottom-4 -left-4 sm:left-2 w-32 sm:w-40 h-32 sm:h-40 opacity-95" viewBox="0 0 140 140" fill="none">
+            <g transform="translate(68, 72)">
+                <ellipse cx="0" cy="-32" rx="14" ry="20" stroke="#F49DB4" stroke-width="3.2" fill="#FFF7FA"/>
+                <ellipse cx="30" cy="-10" rx="14" ry="20" transform="rotate(72 30 -10)" stroke="#F49DB4" stroke-width="3.2" fill="#FFF7FA"/>
+                <ellipse cx="19" cy="26" rx="14" ry="20" transform="rotate(144 19 26)" stroke="#F49DB4" stroke-width="3.2" fill="#FFF7FA"/>
+                <ellipse cx="-19" cy="26" rx="14" ry="20" transform="rotate(216 -19 26)" stroke="#F49DB4" stroke-width="3.2" fill="#FFF7FA"/>
+                <ellipse cx="-30" cy="-10" rx="14" ry="20" transform="rotate(288 -30 -10)" stroke="#F49DB4" stroke-width="3.2" fill="#FFF7FA"/>
+                <circle cx="0" cy="0" r="13" fill="#FBD47A" stroke="#E5B143" stroke-width="2.2"/>
+            </g>
+        </svg>
+
+        <!-- Margarita rosada superior derecha -->
+        <svg class="absolute top-20 -right-4 sm:right-2 w-24 sm:w-28 h-24 sm:h-28 opacity-90" viewBox="0 0 110 110" fill="none">
+            <g transform="translate(55, 55)">
+                <ellipse cx="0" cy="-24" rx="11" ry="16" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="23" cy="-7" rx="11" ry="16" transform="rotate(72 23 -7)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="14" cy="20" rx="11" ry="16" transform="rotate(144 14 20)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="-14" cy="20" rx="11" ry="16" transform="rotate(216 -14 20)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <ellipse cx="-23" cy="-7" rx="11" ry="16" transform="rotate(288 -23 -7)" stroke="#F49DB4" stroke-width="3" fill="#FFF7FA"/>
+                <circle cx="0" cy="0" r="10" fill="#FBD47A" stroke="#E5B143" stroke-width="2"/>
+            </g>
+        </svg>
+
+        <!-- Margarita durazno media derecha -->
+        <svg class="absolute top-72 -right-3 sm:right-4 w-24 sm:w-28 h-24 sm:h-28 opacity-90" viewBox="0 0 110 110" fill="none">
+            <g transform="translate(55, 55)">
+                <ellipse cx="0" cy="-23" rx="10.5" ry="15" stroke="#F2B38A" stroke-width="3" fill="#FFF9F4"/>
+                <ellipse cx="22" cy="-7" rx="10.5" ry="15" transform="rotate(72 22 -7)" stroke="#F2B38A" stroke-width="3" fill="#FFF9F4"/>
+                <ellipse cx="13" cy="19" rx="10.5" ry="15" transform="rotate(144 13 19)" stroke="#F2B38A" stroke-width="3" fill="#FFF9F4"/>
+                <ellipse cx="-13" cy="19" rx="10.5" ry="15" transform="rotate(216 -13 19)" stroke="#F2B38A" stroke-width="3" fill="#FFF9F4"/>
+                <ellipse cx="-22" cy="-7" rx="10.5" ry="15" transform="rotate(288 -22 -7)" stroke="#F2B38A" stroke-width="3" fill="#FFF9F4"/>
+                <circle cx="0" cy="0" r="9.5" fill="#FBD47A" stroke="#E5B143" stroke-width="2"/>
+            </g>
+        </svg>
+
+        <!-- Corazón pastel derecha -->
+        <svg class="absolute top-[360px] right-12 sm:right-24 w-9 h-9 opacity-85" viewBox="0 0 60 60" fill="none">
+            <path d="M30 48C30 48 10 35 10 21C10 14.5 15 10 21 10C25.2 10 28.5 12.4 30 15.6C31.5 12.4 34.8 10 39 10C45 10 50 14.5 50 21C50 35 30 48 30 48Z"
+                  stroke="#F49DB4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#FCECF6"/>
+        </svg>
+
+        <!-- Destello dorado derecha -->
+        <svg class="absolute top-[430px] right-4 sm:right-12 w-12 h-12 opacity-90" viewBox="0 0 50 50" fill="none">
+            <path d="M25 6L28.5 21.5L44 25L28.5 28.5L25 44L21.5 28.5L6 25L21.5 21.5L25 6Z" fill="#F9CE69"/>
+        </svg>
+
+        <!-- Flor inferior derecha -->
+        <svg class="absolute bottom-2 right-2 sm:right-6 w-28 sm:w-32 h-28 sm:h-32 opacity-95" viewBox="0 0 120 120" fill="none">
+            <path d="M78 52C88 30 112 34 106 54C100 66 86 64 78 52Z" fill="#A6997E"/>
+            <path d="M92 64C112 58 118 82 98 86C84 88 82 74 92 64Z" fill="#C4B699"/>
+            <g transform="translate(56, 74)">
+                <ellipse cx="0" cy="-21" rx="9.5" ry="14" stroke="#F49DB4" stroke-width="2.8" fill="#FFF7FA"/>
+                <ellipse cx="20" cy="-6" rx="9.5" ry="14" transform="rotate(72 20 -6)" stroke="#F49DB4" stroke-width="2.8" fill="#FFF7FA"/>
+                <ellipse cx="12" cy="17" rx="9.5" ry="14" transform="rotate(144 12 17)" stroke="#F49DB4" stroke-width="2.8" fill="#FFF7FA"/>
+                <ellipse cx="-12" cy="17" rx="9.5" ry="14" transform="rotate(216 -12 17)" stroke="#F49DB4" stroke-width="2.8" fill="#FFF7FA"/>
+                <ellipse cx="-20" cy="-6" rx="9.5" ry="14" transform="rotate(288 -20 -6)" stroke="#F49DB4" stroke-width="2.8" fill="#FFF7FA"/>
+                <circle cx="0" cy="0" r="8.5" fill="#FBD47A"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         BARRA SUPERIOR DE NAVEGACIÓN (LIMPIA PARA CLIENTES AL INICIAR)
+    ====================================================================== -->
+    <nav class="sticky top-0 z-30 bg-boutique-surface/95 backdrop-blur-sm border-b border-boutique-pinkSoft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Logo/Avatar circular + Nombre de la marca -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="nav-avatar" class="w-10 h-10 rounded-full bg-boutique-creamBox border-2 border-boutique-goldPill flex items-center justify-center font-display font-bold text-sm text-boutique-ink shrink-0 overflow-hidden">
+                    AR
+                </div>
+                <span id="nav-brand-name" class="font-display font-bold text-boutique-ink text-lg sm:text-xl truncate">
+                    Arts_cat Boutique
+                </span>
+            </div>
+
+            <!-- Botón Tarjeta QR (visible siempre) + Controles Admin (ocultos hasta ingresar clave) -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openQRModal()" class="inline-flex items-center gap-2 bg-boutique-goldPill hover:bg-boutique-goldHover active:scale-95 text-boutique-ink font-bold text-xs sm:text-sm px-4 py-2 rounded-full transition-all shadow-2xs">
+                    <i class="fa-solid fa-store text-boutique-badgeText text-xs"></i>
+                    <span>Tarjeta QR</span>
+                </button>
+
+                <button id="export-html-btn" onclick="downloadUpdatedHTML()" class="hidden items-center gap-1.5 bg-boutique-ink hover:bg-[#5d3430] text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-full transition-all" title="Descarga el index.html con el modo administrador cerrado">
+                    <i class="fa-solid fa-file-export"></i>
+                    <span class="hidden md:inline">Descargar index.html para GitHub</span>
+                    <span class="md:hidden">Guardar HTML</span>
+                </button>
+
+                <button id="admin-exit-btn" onclick="exitAdminMode()" class="hidden items-center gap-1.5 bg-boutique-tagBg hover:bg-boutique-pinkSoft text-boutique-tagText font-bold text-xs px-3 py-2 rounded-full transition-all">
+                    <i class="fa-solid fa-lock-open"></i>
+                    <span class="hidden sm:inline">Salir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de herramientas exclusiva de la Administradora (oculta por defecto) -->
+        <div id="admin-toolbar" class="hidden bg-boutique-creamBox border-t border-boutique-goldPill/60 px-4 py-2.5">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 text-boutique-ink font-semibold">
+                    <span class="w-6 h-6 rounded-full bg-boutique-goldPill flex items-center justify-center text-boutique-ink text-xs">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </span>
+                    <span><strong>Modo Admin:</strong> edita datos, envío, existencias y productos. Al descargar <code class="bg-white/80 px-1.5 py-0.5 rounded">index.html</code> se guarda cerrado para los visitantes.</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openProductModal()" class="bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink font-bold px-3.5 py-1.5 rounded-full text-xs transition">
+                        <i class="fa-solid fa-plus mr-1"></i>Nuevo Producto
+                    </button>
+                    <button onclick="openBusinessModal()" class="bg-white hover:bg-boutique-blush text-boutique-ink border border-boutique-pinkLine font-bold px-3.5 py-1.5 rounded-full text-xs transition">
+                        <i class="fa-solid fa-gear mr-1"></i>Configurar Negocio
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL PARA EL CLIENTE
+    ====================================================================== -->
+    <div class="relative z-10 flex-1">
+
+        <!-- HERO PRINCIPAL (LOGO, NOMBRE, DESCRIPCIÓN Y TARJETA DE ENVÍO) -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-8 pt-6 pb-4">
+            <div class="bg-boutique-blush/95 rounded-[2rem] border border-boutique-pinkSoft p-6 sm:p-8 shadow-2xs">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <!-- Logo + Información del negocio -->
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 max-w-3xl">
+                        <div id="hero-logo-box" class="w-24 h-24 rounded-3xl bg-boutique-creamBox/90 border-2 border-dashed border-boutique-goldHover flex items-center justify-center font-display font-bold text-2xl text-boutique-ink shrink-0 overflow-hidden">
+                            AR
+                        </div>
+
+                        <div>
+                            <div class="inline-flex items-center gap-2 bg-boutique-creamBox text-boutique-badgeText font-bold text-xs px-3.5 py-1.5 rounded-full mb-3">
+                                <i class="fa-solid fa-heart text-[#F49342] text-[11px]"></i>
+                                <span>Catálogo Oficial • Pedidos Directos por WhatsApp</span>
+                            </div>
+
+                            <h1 id="hero-brand-name" class="font-display font-bold text-3xl sm:text-5xl text-boutique-ink tracking-tight mb-2">
+                                Arts_cat Boutique
+                            </h1>
+
+                            <p id="hero-tagline" class="text-boutique-muted text-sm sm:text-base leading-relaxed">
+                                Creaciones y productos seleccionados con estilo pastel. Revisa las existencias y escríbenos directo por WhatsApp.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de Costo de Envío -->
+                    <div class="bg-boutique-creamBox rounded-3xl border border-boutique-goldPill/70 p-5 lg:w-72 shrink-0">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-9 h-9 rounded-2xl bg-[#DCEEFB] text-[#3B82B6] flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-tag text-sm"></i>
+                            </div>
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-boutique-badgeText">
+                                COSTO DE ENVÍO
+                            </span>
+                        </div>
+
+                        <div id="hero-shipping-amount" class="font-display font-bold text-3xl text-boutique-ink pb-2.5 mb-2.5 border-b border-boutique-goldPill/60">
+                            $3.00
+                        </div>
+
+                        <p id="hero-shipping-note" class="text-xs text-boutique-muted leading-relaxed">
+                            Envíos a domicilio • Consúltanos cobertura por WhatsApp
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE BÚSQUEDA Y PÍLDORAS DE CATEGORÍAS -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-8 py-2">
+            <div class="bg-boutique-surface/95 rounded-[2rem] border border-boutique-pinkSoft p-4 sm:p-6 shadow-2xs">
+                <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-boutique-muted text-sm"></i>
+                        <input type="text" id="search-input" oninput="filterProducts()"
+                               placeholder="Buscar producto por nombre o categoría..."
+                               class="w-full pl-11 pr-10 py-3 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink placeholder:text-boutique-muted/75 focus:outline-none focus:border-boutique-goldHover focus:bg-white transition-all">
+                        <button id="clear-search-btn" onclick="clearSearch()" aria-label="Limpiar búsqueda"
+                                class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-boutique-muted hover:text-boutique-ink p-1">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+
+                    <!-- Botón oculto por defecto; solo visible tras ingresar la clave de administrador -->
+                    <button id="admin-quick-add" onclick="openProductModal()"
+                            class="hidden items-center justify-center gap-2 bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink font-bold text-xs sm:text-sm px-5 py-3 rounded-full transition shrink-0">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>+ Agregar Producto</span>
+                    </button>
+                </div>
+
+                <!-- Píldoras de Categorías -->
+                <div id="category-pills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pt-4 mt-4">
+                    <!-- Renderizado por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID DE PRODUCTOS (IMAGEN, NOMBRE, CATEGORÍA, DESCRIPCIÓN, EXISTENCIAS, ENVÍO Y WHATSAPP) -->
+        <main class="max-w-6xl mx-auto px-4 sm:px-8 py-6">
+            <div class="flex items-center justify-between mb-5 px-1">
+                <h2 id="catalog-heading" class="font-display font-bold text-xl sm:text-2xl text-boutique-ink">
+                    Productos disponibles
+                </h2>
+                <span id="catalog-counter" class="text-xs font-bold text-boutique-badgeText bg-boutique-creamBox border border-boutique-goldPill/60 px-3.5 py-1 rounded-full">
+                    0 productos
+                </span>
+            </div>
+
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Renderizado por JS -->
+            </div>
+
+            <!-- Estado vacío -->
+            <div id="empty-catalog" class="hidden text-center py-14 px-6 bg-boutique-surface rounded-[2rem] border-2 border-dashed border-boutique-pinkSoft">
+                <div class="w-14 h-14 rounded-full bg-boutique-creamBox text-boutique-badgeText flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-boutique-ink mb-1">No se encontraron productos</h3>
+                <p class="text-boutique-muted text-sm mb-4">Intenta buscar con otro término o selecciona otra categoría.</p>
+                <button onclick="resetFilters()" class="bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition">
+                    Mostrar todos
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA CON ACCESO PROTEGIDO POR CLAVE ("Admin")
+    ====================================================================== -->
+    <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-6 pb-8 mt-6 border-t border-boutique-pinkSoft flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-boutique-muted">
+        <div class="text-center sm:text-left">
+            <p id="footer-brand" class="font-display font-bold text-boutique-ink text-sm">Arts_cat Boutique</p>
+            <p id="footer-info">Envío: $3.00 • Pedidos directos por WhatsApp</p>
+        </div>
+
+        <button onclick="handleAdminClick()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-boutique-surface hover:bg-boutique-creamBox border border-boutique-pinkSoft text-boutique-muted hover:text-boutique-ink font-semibold text-xs transition">
+            <i class="fa-solid fa-lock text-[10px]"></i>
+            <span id="footer-admin-text">Admin</span>
+        </button>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: CONTRASEÑA DE ADMINISTRADORA
+    ====================================================================== -->
+    <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-boutique-ink/40 backdrop-blur-xs">
+        <div class="bg-boutique-surface w-full max-w-sm rounded-[2rem] border-2 border-boutique-pinkSoft shadow-xl overflow-hidden modal-pop">
+            <div class="px-6 py-4 bg-boutique-blush border-b border-boutique-pinkSoft flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-boutique-goldPill flex items-center justify-center text-boutique-ink">
+                        <i class="fa-solid fa-key text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-boutique-ink">Acceso Administradora</h3>
+                        <p class="text-[11px] text-boutique-muted">Ingresa la clave para habilitar la edición</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('admin-auth-modal')" class="w-8 h-8 rounded-full bg-white hover:bg-boutique-pinkSoft text-boutique-ink flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitAdminPassword(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-boutique-ink mb-1.5">Contraseña</label>
+                    <input type="password" id="admin-pass-input" required placeholder="Escribe tu contraseña..."
+                           class="w-full px-4 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    <p class="text-[11px] text-boutique-muted mt-1.5">Clave por defecto: <code class="font-bold">admin123</code></p>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeModal('admin-auth-modal')" class="px-4 py-2 rounded-full text-xs font-bold text-boutique-muted hover:bg-boutique-blush transition">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink transition">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: AGREGAR / EDITAR PRODUCTO
+    ====================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-boutique-ink/40 backdrop-blur-xs">
+        <div class="bg-boutique-surface w-full max-w-lg rounded-[2rem] border-2 border-boutique-pinkSoft shadow-xl overflow-hidden flex flex-col max-h-[92vh] modal-pop">
+            <div class="px-6 py-4 bg-boutique-blush border-b border-boutique-pinkSoft flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-boutique-goldPill flex items-center justify-center text-boutique-ink">
+                        <i class="fa-solid fa-box-open text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 id="product-modal-title" class="font-display font-bold text-boutique-ink">Nuevo Producto</h3>
+                        <p class="text-xs text-boutique-muted">Imagen, precio, categoría y existencias</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('product-modal')" class="w-8 h-8 rounded-full bg-white hover:bg-boutique-pinkSoft text-boutique-ink flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveProductForm(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="form-prod-id">
+
+                <div>
+                    <label class="block text-xs font-bold text-boutique-ink mb-1">Nombre del producto *</label>
+                    <input type="text" id="form-prod-title" required placeholder="Ej. Agenda Pastel Ilustrada"
+                           class="w-full px-4 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Precio *</label>
+                        <input type="number" id="form-prod-price" step="0.01" min="0" required placeholder="10.00"
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Existencias *</label>
+                        <input type="number" id="form-prod-stock" step="1" min="0" required placeholder="10"
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Categoría *</label>
+                        <input type="text" id="form-prod-category" list="admin-cat-datalist" required placeholder="Papelería"
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                        <datalist id="admin-cat-datalist"></datalist>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-boutique-ink mb-1">Descripción</label>
+                    <textarea id="form-prod-desc" rows="2" placeholder="Detalles breves del producto..."
+                              class="w-full px-4 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white"></textarea>
+                </div>
+
+                <!-- Imagen del producto (subir desde dispositivo o URL) -->
+                <div class="bg-boutique-creamBox/60 border border-boutique-goldPill/60 rounded-2xl p-4 space-y-2.5">
+                    <label class="block text-xs font-bold text-boutique-ink">Imagen del producto</label>
+                    <input type="text" id="form-prod-image" placeholder="Pega una URL de imagen o sube una foto..."
+                           class="w-full px-3.5 py-2 bg-white border border-boutique-pinkSoft rounded-xl text-xs text-boutique-ink focus:outline-none focus:border-boutique-goldHover">
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-[11px] text-boutique-muted">Desde tu dispositivo:</span>
+                        <label class="cursor-pointer bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink font-bold text-xs px-3.5 py-1.5 rounded-full transition">
+                            <i class="fa-solid fa-image mr-1"></i>Subir foto
+                            <input type="file" accept="image/*" onchange="onUploadProductPhoto(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('product-modal')" class="px-4 py-2.5 rounded-full text-xs font-bold text-boutique-muted hover:bg-boutique-blush transition">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-full text-xs font-bold bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink transition">Guardar Producto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: CONFIGURAR NEGOCIO, ENVÍO, WHATSAPP, CORREO Y CLAVE
+    ====================================================================== -->
+    <div id="business-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-boutique-ink/40 backdrop-blur-xs">
+        <div class="bg-boutique-surface w-full max-w-lg rounded-[2rem] border-2 border-boutique-pinkSoft shadow-xl overflow-hidden flex flex-col max-h-[92vh] modal-pop">
+            <div class="px-6 py-4 bg-boutique-blush border-b border-boutique-pinkSoft flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-boutique-goldPill flex items-center justify-center text-boutique-ink">
+                        <i class="fa-solid fa-sliders text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-boutique-ink">Configurar Negocio</h3>
+                        <p class="text-xs text-boutique-muted">Nombre, logo, correo, WhatsApp, envío y clave</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('business-modal')" class="w-8 h-8 rounded-full bg-white hover:bg-boutique-pinkSoft text-boutique-ink flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveBusinessForm(event)" class="p-6 overflow-y-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Nombre de la marca *</label>
+                        <input type="text" id="cfg-name" required
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Iniciales (Avatar)</label>
+                        <input type="text" id="cfg-initials" maxlength="3" placeholder="AR"
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink uppercase focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-boutique-ink mb-1">Descripción / Subtítulo</label>
+                    <textarea id="cfg-tagline" rows="2"
+                              class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">WhatsApp (con código país) *</label>
+                        <input type="text" id="cfg-whatsapp" required placeholder="593991234567"
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Correo electrónico</label>
+                        <input type="email" id="cfg-email" placeholder="hola@artscatboutique.com"
+                               class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-boutique-creamBox/60 border border-boutique-goldPill/60 rounded-2xl p-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Moneda</label>
+                        <select id="cfg-currency"
+                                class="w-full px-3 py-2 bg-white border border-boutique-pinkSoft rounded-xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover">
+                            <option value="$">USD ($)</option>
+                            <option value="€">EUR (€)</option>
+                            <option value="S/">PEN (S/)</option>
+                            <option value="COP $">COP ($)</option>
+                            <option value="MXN $">MXN ($)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Costo de envío *</label>
+                        <input type="number" id="cfg-shipping-cost" step="0.01" min="0" required
+                               class="w-full px-3 py-2 bg-white border border-boutique-pinkSoft rounded-xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-boutique-ink mb-1">Nota de envío</label>
+                        <input type="text" id="cfg-shipping-note"
+                               class="w-full px-3 py-2 bg-white border border-boutique-pinkSoft rounded-xl text-xs text-boutique-ink focus:outline-none focus:border-boutique-goldHover">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-boutique-ink mb-1">Categorías (separadas por coma)</label>
+                    <input type="text" id="cfg-categories" placeholder="Papelería, Hogar, Accesorios"
+                           class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                </div>
+
+                <div class="bg-boutique-blush/60 border border-boutique-pinkSoft rounded-2xl p-3.5 space-y-2">
+                    <label class="block text-xs font-bold text-boutique-ink">Logo de la marca</label>
+                    <input type="text" id="cfg-logo" placeholder="URL del logo o sube una imagen..."
+                           class="w-full px-3 py-2 bg-white border border-boutique-pinkSoft rounded-xl text-xs text-boutique-ink focus:outline-none focus:border-boutique-goldHover">
+                    <div class="flex justify-end">
+                        <label class="cursor-pointer bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink font-bold text-xs px-3.5 py-1.5 rounded-full transition">
+                            <i class="fa-solid fa-upload mr-1"></i>Subir logo
+                            <input type="file" accept="image/*" onchange="onUploadLogoPhoto(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-boutique-ink mb-1">Clave de acceso del Modo Admin</label>
+                    <input type="text" id="cfg-password" required
+                           class="w-full px-3.5 py-2.5 bg-boutique-blush/70 border border-boutique-pinkSoft rounded-2xl text-sm text-boutique-ink focus:outline-none focus:border-boutique-goldHover focus:bg-white">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeModal('business-modal')" class="px-4 py-2.5 rounded-full text-xs font-bold text-boutique-muted hover:bg-boutique-blush transition">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-full text-xs font-bold bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink transition">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: TARJETA QR IMPRIMIBLE / DESCARGABLE
+    ====================================================================== -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-boutique-ink/40 backdrop-blur-xs">
+        <div class="bg-boutique-surface w-full max-w-md rounded-[2rem] border-2 border-boutique-pinkSoft shadow-xl overflow-hidden flex flex-col max-h-[92vh] modal-pop">
+            <div class="px-6 py-4 bg-boutique-blush border-b border-boutique-pinkSoft flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-boutique-goldPill flex items-center justify-center text-boutique-ink">
+                        <i class="fa-solid fa-qrcode text-sm"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-boutique-ink">Tarjeta QR</h3>
+                        <p class="text-xs text-boutique-muted">Comparte o descarga tu código QR</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('qr-modal')" class="w-8 h-8 rounded-full bg-white hover:bg-boutique-pinkSoft text-boutique-ink flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto text-center space-y-5">
+                <!-- Tarjeta pastel con el QR -->
+                <div class="bg-boutique-blush rounded-3xl border border-boutique-pinkSoft p-6 mx-auto max-w-[290px]">
+                    <span class="inline-block bg-boutique-creamBox text-boutique-badgeText text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+                        ¡Escanea nuestro QR!
+                    </span>
+                    <p id="qr-preview-brand" class="font-display font-bold text-lg text-boutique-ink mb-3">
+                        Arts_cat Boutique
+                    </p>
+
+                    <div class="bg-white p-3.5 rounded-2xl border border-boutique-pinkLine inline-flex items-center justify-center">
+                        <div id="qrcode-box"></div>
+                    </div>
+
+                    <p class="mt-3 text-xs font-semibold text-boutique-muted">
+                        Mira el catálogo y pide por WhatsApp
+                    </p>
+                </div>
+
+                <!-- Enlace editable del QR -->
+                <div class="text-left bg-boutique-blush/60 border border-boutique-pinkSoft rounded-2xl p-3.5">
+                    <label class="block text-xs font-bold text-boutique-ink mb-1">Enlace del catálogo</label>
+                    <div class="flex gap-2">
+                        <input type="url" id="qr-url-field" oninput="renderQRCode()"
+                               class="flex-1 px-3 py-2 bg-white border border-boutique-pinkSoft rounded-xl text-xs text-boutique-ink focus:outline-none focus:border-boutique-goldHover">
+                        <button onclick="copyQRUrl()" class="px-3 py-2 bg-boutique-creamBox hover:bg-boutique-goldPill text-boutique-ink rounded-xl text-xs font-bold transition shrink-0">
+                            <i class="fa-regular fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Descargar PNG e Imprimir -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button onclick="downloadQRCardPNG()" class="flex items-center justify-center gap-2 bg-boutique-goldPill hover:bg-boutique-goldHover text-boutique-ink font-bold py-3 px-4 rounded-full text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Descargar PNG</span>
+                    </button>
+                    <button onclick="window.print()" class="flex items-center justify-center gap-2 bg-white hover:bg-boutique-blush border border-boutique-pinkLine text-boutique-ink font-bold py-3 px-4 rounded-full text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Imprimir</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         DATOS EMBEBIDOS DEL CATÁLOGO (SE ACTUALIZAN AL EXPORTAR index.html)
+    ====================================================================== -->
+    <script id="catalog-state-data" type="application/json">
+    {
+        "business": {
+            "name": "Arts_cat Boutique",
+            "initials": "AR",
+            "tagline": "Creaciones y productos seleccionados con estilo pastel. Revisa las existencias y escríbenos directo por WhatsApp.",
+            "whatsapp": "593991234567",
+            "email": "hola@artscatboutique.com",
+            "currency": "$",
+            "shippingCost": 3.00,
+            "shippingNote": "Envíos a domicilio • Consúltanos cobertura por WhatsApp",
+            "categories": ["Papelería", "Hogar", "Accesorios"],
+            "logo": "",
+            "adminPassword": "admin123"
+        },
+        "products": [
+            {
+                "id": "p_1",
+                "title": "Pack de Stickers Margaritas Pastel",
+                "price": 5.50,
+                "stock": 15,
+                "category": "Papelería",
+                "description": "Ilustraciones florales y destellos en vinilo resistente al agua.",
+                "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                "id": "p_2",
+                "title": "Taza Cerámica Crema & Miel",
+                "price": 12.00,
+                "stock": 8,
+                "category": "Hogar",
+                "description": "Cerámica esmaltada de 11 oz con acabado suave para tus bebidas favoritas.",
+                "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80"
+            },
+            {
+                "id": "p_3",
+                "title": "Llavero Acrílico Corazón y Estrellas",
+                "price": 6.50,
+                "stock": 10,
+                "category": "Accesorios",
+                "description": "Detalle ligero y resistente para llaves, bolsos o mochilas.",
+                "image": "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80"
+            }
+        ]
+    }
+    </script>
+
+    <!-- =====================================================================
+         LÓGICA DE LA APLICACIÓN
+    ====================================================================== -->
+    <script>
+        const STORAGE_KEYS = {
+            BUSINESS: 'arts_cat_boutique_biz_v3',
+            PRODUCTS: 'arts_cat_boutique_prods_v3'
+        };
+
+        let business = {};
+        let products = [];
+        let activeCategory = 'Todos';
+        // Modo administrador estrictamente cerrado por defecto en cada carga
+        let isAdmin = false;
+
+        function initState() {
+            const embedded = JSON.parse(document.getElementById('catalog-state-data').textContent);
+            try {
+                const localBiz = localStorage.getItem(STORAGE_KEYS.BUSINESS);
+                const localProds = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+                business = localBiz ? { ...embedded.business, ...JSON.parse(localBiz) } : { ...embedded.business };
+                products = localProds ? JSON.parse(localProds) : [...embedded.products];
+            } catch (e) {
+                business = { ...embedded.business };
+                products = [...embedded.products];
+            }
+            if (!Array.isArray(business.categories) || business.categories.length === 0) {
+                business.categories = ['Papelería', 'Hogar', 'Accesorios'];
+            }
+        }
+
+        function saveToLocal() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.BUSINESS, JSON.stringify(business));
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+            } catch (e) {
+                showToast('La imagen es muy pesada para guardar en el navegador. Usa una URL o una foto más ligera.', 'error');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            // Nunca abrir el modo administrador desde URL ni almacenamiento local
+            isAdmin = false;
+            initState();
+            renderHeaderAndShipping();
+            renderCategoryPills();
+            syncAdminControls();
+            filterProducts();
+        });
+
+        function formatCurrency(amount) {
+            const n = parseFloat(amount);
+            const cur = business.currency || '$';
+            if (isNaN(n)) return `${cur}0.00`;
+            return `${cur}${n.toFixed(2)}`;
+        }
+
+        function renderHeaderAndShipping() {
+            const brand = business.name || 'Arts_cat Boutique';
+            const initials = (business.initials || brand.trim().slice(0, 2) || 'AR').toUpperCase();
+            const shipCost = parseFloat(business.shippingCost) || 0;
+            const shipFormatted = shipCost === 0 ? 'Gratis' : formatCurrency(shipCost);
+            const shipNote = business.shippingNote || 'Envíos a domicilio • Consúltanos cobertura por WhatsApp';
+
+            document.title = `${brand} - Catálogo Digital`;
+            document.getElementById('nav-brand-name').textContent = brand;
+            document.getElementById('hero-brand-name').textContent = brand;
+            document.getElementById('hero-tagline').textContent = business.tagline || '';
+            document.getElementById('hero-shipping-amount').textContent = shipFormatted;
+            document.getElementById('hero-shipping-note').textContent = shipNote;
+            document.getElementById('footer-brand').textContent = brand;
+            document.getElementById('footer-info').textContent = `Envío: ${shipFormatted} • Pedidos directos por WhatsApp`;
+            document.getElementById('qr-preview-brand').textContent = brand;
+
+            const navAvatar = document.getElementById('nav-avatar');
+            const heroLogoBox = document.getElementById('hero-logo-box');
+
+            if (business.logo && business.logo.trim() !== '') {
+                navAvatar.innerHTML = `<img src="${business.logo}" alt="${brand}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${initials}'">`;
+                heroLogoBox.innerHTML = `<img src="${business.logo}" alt="${brand}" class="w-full h-full object-cover" onerror="this.parentElement.textContent='${initials}'">`;
+            } else {
+                navAvatar.textContent = initials;
+                heroLogoBox.textContent = initials;
+            }
+        }
+
+        function getAllCategories() {
+            const configured = Array.isArray(business.categories) ? business.categories : [];
+            const fromProducts = products.map(p => (p.category || '').trim()).filter(Boolean);
+            const merged = ['Todos', ...configured, ...fromProducts];
+            return [...new Set(merged)];
+        }
+
+        function renderCategoryPills() {
+            const container = document.getElementById('category-pills');
+            const datalist = document.getElementById('admin-cat-datalist');
+            const categories = getAllCategories();
+
+            if (!categories.includes(activeCategory)) {
+                activeCategory = 'Todos';
+            }
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                            class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+                                isActive
+                                    ? 'bg-boutique-goldPill text-boutique-ink shadow-2xs'
+                                    : 'bg-boutique-tagBg/80 hover:bg-boutique-pinkSoft text-boutique-tagText'
+                            }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+
+            const customOnly = categories.filter(c => c !== 'Todos');
+            datalist.innerHTML = customOnly.map(c => `<option value="${c}">`).join('');
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryPills();
+            filterProducts();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            filterProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = 'Todos';
+            document.getElementById('search-input').value = '';
+            renderCategoryPills();
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const term = document.getElementById('search-input').value.toLowerCase().trim();
+            document.getElementById('clear-search-btn').classList.toggle('hidden', term.length === 0);
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'Todos' || (p.category || '').toLowerCase() === activeCategory.toLowerCase();
+                const matchSearch = (p.title || '').toLowerCase().includes(term) ||
+                                    (p.category || '').toLowerCase().includes(term) ||
+                                    (p.description || '').toLowerCase().includes(term);
+                return matchCat && matchSearch;
+            });
+
+            document.getElementById('catalog-heading').textContent =
+                activeCategory === 'Todos' ? 'Productos disponibles' : activeCategory;
+            document.getElementById('catalog-counter').textContent =
+                `${filtered.length} ${filtered.length === 1 ? 'producto' : 'productos'}`;
+
+            renderProducts(filtered);
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById('products-grid');
+            const empty = document.getElementById('empty-catalog');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            const shipCost = parseFloat(business.shippingCost) || 0;
+            const shipText = shipCost === 0 ? 'Envío Gratis' : `Envío: ${formatCurrency(shipCost)}`;
+
+            grid.innerHTML = list.map(prod => {
+                const stockVal = Math.max(0, parseInt(prod.stock, 10) || 0);
+                const soldOut = stockVal <= 0;
+                const fallbackUrl = `https://placehold.co/600x450/FFF7FA/462623?text=${encodeURIComponent(prod.title || 'Producto')}`;
+                const imgSrc = prod.image && prod.image.trim() !== '' ? prod.image : fallbackUrl;
+
+                return `
+                <article class="bg-boutique-surface rounded-[1.75rem] border border-boutique-pinkSoft hover:border-boutique-pinkLine shadow-2xs hover:shadow-md transition-all flex flex-col overflow-hidden ${soldOut ? 'opacity-80' : ''}">
+                    <div class="relative aspect-[4/3] bg-boutique-blush overflow-hidden">
+                        <img src="${imgSrc}" alt="${prod.title}"
+                             onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                             class="w-full h-full object-cover transition-transform duration-300 hover:scale-103 ${soldOut ? 'grayscale-[50%]' : ''}">
+
+                        <span class="absolute top-3 left-3 bg-boutique-tagBg/95 text-boutique-tagText text-xs font-bold px-3 py-1 rounded-full">
+                            ${prod.category || 'General'}
+                        </span>
+
+                        ${isAdmin ? `
+                        <div class="absolute top-3 right-3 flex items-center gap-1 bg-boutique-surface/95 p-1.5 rounded-full border border-boutique-pinkSoft shadow-xs">
+                            <button onclick="adjustStock('${prod.id}', -1)" title="Restar existencia"
+                                    class="w-7 h-7 rounded-full bg-boutique-blush hover:bg-boutique-pinkSoft text-boutique-ink text-xs font-bold flex items-center justify-center transition">
+                                <i class="fa-solid fa-minus"></i>
+                            </button>
+                            <button onclick="adjustStock('${prod.id}', 1)" title="Sumar existencia"
+                                    class="w-7 h-7 rounded-full bg-boutique-blush hover:bg-boutique-pinkSoft text-boutique-ink text-xs font-bold flex items-center justify-center transition">
+                                <i class="fa-solid fa-plus"></i>
+                            </button>
+                            <button onclick="openProductModal('${prod.id}')" title="Editar producto"
+                                    class="w-7 h-7 rounded-full bg-boutique-creamBox hover:bg-boutique-goldPill text-boutique-ink text-xs flex items-center justify-center transition">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button onclick="removeProduct('${prod.id}')" title="Eliminar producto"
+                                    class="w-7 h-7 rounded-full bg-rose-100 hover:bg-rose-500 hover:text-white text-rose-600 text-xs flex items-center justify-center transition">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-start justify-between gap-2 mb-1.5">
+                            <h3 class="font-display font-bold text-lg text-boutique-ink leading-snug">${prod.title}</h3>
+                            <span class="font-display font-bold text-lg text-boutique-ink bg-boutique-creamBox px-3 py-0.5 rounded-full shrink-0">
+                                ${formatCurrency(prod.price)}
+                            </span>
+                        </div>
+
+                        ${prod.description ? `
+                        <p class="text-boutique-muted text-xs sm:text-sm leading-relaxed mb-4 flex-1">${prod.description}</p>
+                        ` : `<div class="flex-1 mb-4"></div>`}
+
+                        <!-- Existencias disponibles y Envío -->
+                        <div class="bg-boutique-blush rounded-2xl border border-boutique-pinkSoft/80 p-3 mb-4 space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-boutique-muted font-semibold">Existencias:</span>
+                                ${soldOut
+                                    ? `<span class="font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">Agotado</span>`
+                                    : `<span class="font-bold text-boutique-ink bg-boutique-creamBox px-2.5 py-0.5 rounded-full">${stockVal} ${stockVal === 1 ? 'disponible' : 'disponibles'}</span>`
+                                }
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-boutique-muted font-semibold">Envío:</span>
+                                <span class="font-bold text-boutique-ink">${shipText}</span>
+                            </div>
+                        </div>
+
+                        <!-- Redirección directa a WhatsApp -->
+                        <button onclick="orderOnWhatsApp('${prod.id}')"
+                                class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-full font-bold text-xs sm:text-sm transition-all ${
+                                    soldOut
+                                        ? 'bg-boutique-tagBg hover:bg-boutique-pinkSoft text-boutique-tagText'
+                                        : 'bg-[#25D366] hover:bg-[#1ebe5d] active:scale-98 text-white shadow-2xs'
+                                }">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>${soldOut ? 'Consultar por WhatsApp' : 'Pedir por WhatsApp'}</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function orderOnWhatsApp(prodId) {
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+
+            const phone = (business.whatsapp || '').replace(/\D/g, '');
+            if (!phone) {
+                showToast('Configura primero el número de WhatsApp en el modo Admin.', 'error');
+                if (isAdmin) openBusinessModal();
+                return;
+            }
+
+            const shipCost = parseFloat(business.shippingCost) || 0;
+            const shipText = shipCost === 0 ? 'Envío Gratis' : `Costo de envío: ${formatCurrency(shipCost)}`;
+            const stockVal = Math.max(0, parseInt(prod.stock, 10) || 0);
+
+            const text = stockVal > 0
+                ? `¡Hola *${business.name}*! Me gustaría pedir este producto:\n• *Producto:* ${prod.title}\n• *Precio:* ${formatCurrency(prod.price)}\n• *${shipText}*\n¿Me confirman disponibilidad y envío?`
+                : `¡Hola *${business.name}*! Vi *${prod.title}* (${formatCurrency(prod.price)}) y figura agotado. ¿Cuándo tendrán existencias?`;
+
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // =====================================================================
+        // FUNCIONES DE ADMINISTRADORA (SOLO VISIBLES TRAS VALIDAR CLAVE)
+        // =====================================================================
+        function handleAdminClick() {
+            if (isAdmin) {
+                openProductModal();
+            } else {
+                openAdminModal();
+            }
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-pass-input').value = '';
+            openModal('admin-auth-modal');
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 80);
+        }
+
+        function submitAdminPassword(e) {
+            e.preventDefault();
+            const input = document.getElementById('admin-pass-input').value;
+            const expected = business.adminPassword || 'admin123';
+
+            if (input === expected) {
+                isAdmin = true;
+                closeModal('admin-auth-modal');
+                syncAdminControls();
+                filterProducts();
+                showToast('Modo Admin activado', 'success');
+            } else {
+                showToast('Contraseña incorrecta', 'error');
+            }
+        }
+
+        function exitAdminMode() {
+            isAdmin = false;
+            syncAdminControls();
+            filterProducts();
+            showToast('Saliste del Modo Admin', 'info');
+        }
+
+        function syncAdminControls() {
+            document.getElementById('admin-toolbar').classList.toggle('hidden', !isAdmin);
+            document.getElementById('export-html-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('export-html-btn').classList.toggle('inline-flex', isAdmin);
+            document.getElementById('admin-exit-btn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-exit-btn').classList.toggle('inline-flex', isAdmin);
+            document.getElementById('admin-quick-add').classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-quick-add').classList.toggle('inline-flex', isAdmin);
+            document.getElementById('footer-admin-text').textContent = isAdmin ? 'Admin Activo' : 'Admin';
+        }
+
+        function adjustStock(prodId, delta) {
+            if (!isAdmin) return;
+            const prod = products.find(p => p.id === prodId);
+            if (!prod) return;
+            prod.stock = Math.max(0, (parseInt(prod.stock, 10) || 0) + delta);
+            saveToLocal();
+            filterProducts();
+            showToast(`Existencias: ${prod.stock}`, 'info');
+        }
+
+        function openProductModal(prodId = null) {
+            if (!isAdmin) {
+                openAdminModal();
+                return;
+            }
+            renderCategoryPills();
+            document.getElementById('form-prod-id').value = '';
+            document.getElementById('form-prod-title').value = '';
+            document.getElementById('form-prod-price').value = '';
+            document.getElementById('form-prod-stock').value = '10';
+            document.getElementById('form-prod-category').value = business.categories[0] || 'Papelería';
+            document.getElementById('form-prod-desc').value = '';
+            document.getElementById('form-prod-image').value = '';
+            document.getElementById('product-modal-title').textContent = 'Nuevo Producto';
+
+            if (prodId) {
+                const prod = products.find(p => p.id === prodId);
+                if (!prod) return;
+                document.getElementById('product-modal-title').textContent = 'Editar Producto';
+                document.getElementById('form-prod-id').value = prod.id;
+                document.getElementById('form-prod-title').value = prod.title || '';
+                document.getElementById('form-prod-price').value = prod.price ?? 0;
+                document.getElementById('form-prod-stock').value = prod.stock ?? 0;
+                document.getElementById('form-prod-category').value = prod.category || '';
+                document.getElementById('form-prod-desc').value = prod.description || '';
+                document.getElementById('form-prod-image').value = prod.image || '';
+            }
+
+            openModal('product-modal');
+        }
+
+        function saveProductForm(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const id = document.getElementById('form-prod-id').value;
+            const categoryVal = document.getElementById('form-prod-category').value.trim() || 'General';
+
+            const prodData = {
+                id: id || 'p_' + Date.now(),
+                title: document.getElementById('form-prod-title').value.trim(),
+                price: Math.max(0, parseFloat(document.getElementById('form-prod-price').value) || 0),
+                stock: Math.max(0, parseInt(document.getElementById('form-prod-stock').value, 10) || 0),
+                category: categoryVal,
+                description: document.getElementById('form-prod-desc').value.trim(),
+                image: document.getElementById('form-prod-image').value.trim()
+            };
+
+            if (!business.categories.includes(categoryVal)) {
+                business.categories.push(categoryVal);
+            }
+
+            if (id) {
+                const idx = products.findIndex(p => p.id === id);
+                if (idx !== -1) products[idx] = prodData;
+                showToast('Producto actualizado', 'success');
+            } else {
+                products.unshift(prodData);
+                showToast('Producto agregado', 'success');
+            }
+
+            saveToLocal();
+            renderCategoryPills();
+            filterProducts();
+            closeModal('product-modal');
+        }
+
+        function removeProduct(prodId) {
+            if (!isAdmin) return;
+            products = products.filter(p => p.id !== prodId);
+            saveToLocal();
+            renderCategoryPills();
+            filterProducts();
+            showToast('Producto eliminado', 'info');
+        }
+
+        function openBusinessModal() {
+            if (!isAdmin) {
+                openAdminModal();
+                return;
+            }
+            document.getElementById('cfg-name').value = business.name || '';
+            document.getElementById('cfg-initials').value = business.initials || 'AR';
+            document.getElementById('cfg-tagline').value = business.tagline || '';
+            document.getElementById('cfg-whatsapp').value = business.whatsapp || '';
+            document.getElementById('cfg-email').value = business.email || '';
+            document.getElementById('cfg-currency').value = business.currency || '$';
+            document.getElementById('cfg-shipping-cost').value = business.shippingCost ?? 3;
+            document.getElementById('cfg-shipping-note').value = business.shippingNote || '';
+            document.getElementById('cfg-categories').value = (business.categories || []).join(', ');
+            document.getElementById('cfg-logo').value = business.logo || '';
+            document.getElementById('cfg-password').value = business.adminPassword || 'admin123';
+
+            openModal('business-modal');
+        }
+
+        function saveBusinessForm(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const rawCats = document.getElementById('cfg-categories').value
+                .split(',')
+                .map(c => c.trim())
+                .filter(Boolean);
+
+            business.name = document.getElementById('cfg-name').value.trim();
+            business.initials = (document.getElementById('cfg-initials').value.trim() || business.name.slice(0, 2) || 'AR').toUpperCase();
+            business.tagline = document.getElementById('cfg-tagline').value.trim();
+            business.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+            business.email = document.getElementById('cfg-email').value.trim();
+            business.currency = document.getElementById('cfg-currency').value;
+            business.shippingCost = Math.max(0, parseFloat(document.getElementById('cfg-shipping-cost').value) || 0);
+            business.shippingNote = document.getElementById('cfg-shipping-note').value.trim();
+            business.categories = rawCats.length > 0 ? rawCats : ['Papelería', 'Hogar', 'Accesorios'];
+            business.logo = document.getElementById('cfg-logo').value.trim();
+            business.adminPassword = document.getElementById('cfg-password').value.trim() || 'admin123';
+
+            saveToLocal();
+            renderHeaderAndShipping();
+            renderCategoryPills();
+            filterProducts();
+            closeModal('business-modal');
+            showToast('Datos del negocio guardados', 'success');
+        }
+
+        function compressImage(file, maxW, quality, done) {
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ratio = Math.min(1, maxW / img.width);
+                    canvas.width = Math.max(1, Math.round(img.width * ratio));
+                    canvas.height = Math.max(1, Math.round(img.height * ratio));
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    done(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function onUploadProductPhoto(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            compressImage(file, 720, 0.75, dataUrl => {
+                document.getElementById('form-prod-image').value = dataUrl;
+                showToast('Foto cargada para el producto', 'success');
+            });
+        }
+
+        function onUploadLogoPhoto(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            compressImage(file, 260, 0.8, dataUrl => {
+                document.getElementById('cfg-logo').value = dataUrl;
+                showToast('Logo cargado', 'success');
+            });
+        }
+
+        // Exporta index.html forzando isAdmin = false y ocultando todos los controles administrativos
+        function downloadUpdatedHTML() {
+            if (!isAdmin) return;
+
+            isAdmin = false;
+            syncAdminControls();
+            filterProducts();
+
+            const serialized = JSON.stringify({ business, products }, null, 4)
+                .replace(/<\/script>/gi, '<\\/script>');
+
+            let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            html = html.replace(
+                /<script id="catalog-state-data" type="application\/json">[\s\S]*?<\/script>/,
+                `<script id="catalog-state-data" type="application/json">\n    ${serialized}\n    <\/script>`
+            );
+
+            isAdmin = true;
+            syncAdminControls();
+            filterProducts();
+
+            const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'index.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            showToast('index.html descargado con el modo administrador cerrado.', 'success');
+        }
+
+        // =====================================================================
+        // TARJETA QR
+        // =====================================================================
+        function openQRModal() {
+            const field = document.getElementById('qr-url-field');
+            if (!field.value) {
+                field.value = window.location.href.split('?')[0].split('#')[0];
+            }
+            openModal('qr-modal');
+            renderQRCode();
+        }
+
+        function renderQRCode() {
+            const box = document.getElementById('qrcode-box');
+            const target = document.getElementById('qr-url-field').value.trim() || window.location.href;
+            box.innerHTML = '';
+            try {
+                new QRCode(box, {
+                    text: target,
+                    width: 164,
+                    height: 164,
+                    colorDark: '#462623',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                box.innerHTML = '<span class="text-xs text-rose-600">URL no válida</span>';
+            }
+        }
+
+        function copyQRUrl() {
+            const field = document.getElementById('qr-url-field');
+            field.select();
+            field.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Enlace copiado', 'success');
+            } catch (e) {
+                showToast('Copia el enlace desde el campo de texto', 'info');
+            }
+        }
+
+        function downloadQRCardPNG() {
+            const box = document.getElementById('qrcode-box');
+            const qrCanvas = box.querySelector('canvas');
+            const qrImg = box.querySelector('img');
+
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 600;
+            canvas.height = 820;
+
+            ctx.fillStyle = '#FBF5EE';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#FFF7FA';
+            ctx.strokeStyle = '#FADCE3';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.roundRect(36, 36, 528, 748, 36);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#FEF3D6';
+            ctx.beginPath();
+            ctx.roundRect(185, 76, 230, 38, 19);
+            ctx.fill();
+
+            ctx.fillStyle = '#7D4A14';
+            ctx.font = 'bold 17px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('¡ESCANEA NUESTRO QR!', 300, 101);
+
+            ctx.fillStyle = '#462623';
+            ctx.font = 'bold 32px Fredoka, sans-serif';
+            ctx.fillText((business.name || 'Arts_cat Boutique').slice(0, 26), 300, 158);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#F49DB4';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.roundRect(145, 195, 310, 310, 24);
+            ctx.fill();
+            ctx.stroke();
+
+            const drawAndSave = src => {
+                ctx.drawImage(src, 168, 218, 264, 264);
+
+                ctx.fillStyle = '#462623';
+                ctx.font = 'bold 21px Plus Jakarta Sans, sans-serif';
+                ctx.fillText('Mira el catálogo y pide por WhatsApp', 300, 560);
+
+                const shipCost = parseFloat(business.shippingCost) || 0;
+                ctx.fillStyle = '#7B5A56';
+                ctx.font = '16px Plus Jakarta Sans, sans-serif';
+                ctx.fillText(`Envío: ${shipCost === 0 ? 'Gratis' : formatCurrency(shipCost)}`, 300, 595);
+
+                const a = document.createElement('a');
+                a.download = `Tarjeta-QR-${(business.name || 'Arts_cat').replace(/\s+/g, '_')}.png`;
+                a.href = canvas.toDataURL('image/png');
+                a.click();
+                showToast('Tarjeta QR descargada en PNG', 'success');
+            };
+
+            if (qrCanvas) {
+                drawAndSave(qrCanvas);
+            } else if (qrImg) {
+                drawAndSave(qrImg);
+            } else {
+                showToast('Espera un momento a que cargue el QR', 'error');
+            }
+        }
+
+        // =====================================================================
+        // MODALES Y NOTIFICACIONES
+        // =====================================================================
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        ['admin-auth-modal', 'product-modal', 'business-modal', 'qr-modal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', e => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        function showToast(msg, type = 'info') {
+            const wrap = document.getElementById('toast-container');
+            const div = document.createElement('div');
+            const palette = {
+                success: 'bg-boutique-ink text-white border border-boutique-goldPill',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-boutique-creamBox text-boutique-ink border border-boutique-goldPill'
+            };
+            div.className = `${palette[type] || palette.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 transition-opacity duration-300`;
+            div.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${msg}</span>`;
+            wrap.appendChild(div);
+            setTimeout(() => {
+                div.style.opacity = '0';
+                setTimeout(() => div.remove(), 300);
+            }, 2600);
+        }
+    </script>
+</body>
+</html>
